@@ -11,6 +11,7 @@ import {
   BadgeCheck,
   Sparkles,
 } from "lucide-react";
+type Tier = "covered" | "extended";
 export const site = {
   name: "Sleektyne Home Services",
   tagline: "Plumbing & Heating across Northumberland and Tyneside",
@@ -109,6 +110,93 @@ export const site = {
     },
   ],
 
+  areas: [
+    {
+      region: "Newcastle",
+      tier: "covered" as Tier,
+      towns: [
+        { name: "City Centre", postcodes: ["NE1"] },
+        { name: "Jesmond", postcodes: ["NE2"] },
+        { name: "Gosforth", postcodes: ["NE3"] },
+        { name: "Fenham", postcodes: ["NE4"] },
+        { name: "Westerhope", postcodes: ["NE5"] },
+        { name: "Byker", postcodes: ["NE6"] },
+        { name: "Walker", postcodes: ["NE6"] },
+        { name: "Heaton", postcodes: ["NE6", "NE7"] },
+        { name: "Dinnington", postcodes: ["NE13"] },
+        { name: "Lemington", postcodes: ["NE15"] },
+        { name: "Throckley", postcodes: ["NE15"] },
+      ],
+      // postcodes: ["NE1", "NE2", "NE3", "NE4", "NE5", "NE6", "NE7", "NE15"],
+    },
+    {
+      region: "North Tyneside",
+      tier: "covered" as Tier,
+      towns: [
+        { name: "Monkseaton", postcodes: ["NE25"] },
+        { name: "Whitley Bay", postcodes: ["NE26"] },
+        { name: "Shiremoor", postcodes: ["NE27"] },
+        { name: "Wallsend", postcodes: ["NE28"] },
+        { name: "North Shields", postcodes: ["NE29"] },
+        { name: "Tynemouth", postcodes: ["NE30"] },
+        { name: "Killingworth", postcodes: ["NE12"] },
+        { name: "Longbenton", postcodes: ["NE12"] },
+        { name: "Wideopen", postcodes: ["NE13"] },
+      ],
+      // postcodes: [
+      //   "NE25",
+      //   "NE26",
+      //   "NE27",
+      //   "NE28",
+      //   "NE29",
+      //   "NE30",
+      //   "NE12",
+      //   "NE13",
+      // ],
+    },
+    {
+      region: "South-east Northumberland",
+      tier: "covered" as Tier,
+      towns: [
+        { name: "Ponteland", postcodes: ["NE20"] },
+        { name: "Bedlington", postcodes: ["NE22"] },
+        { name: "Cramlington", postcodes: ["NE23"] },
+        { name: "Blyth", postcodes: ["NE24"] },
+        { name: "Morpeth", postcodes: ["NE61"] },
+        { name: "Choppington", postcodes: ["NE62"] },
+        { name: "Stakeford", postcodes: ["NE62"] },
+        { name: "Ashington", postcodes: ["NE63"] },
+        { name: "Newbiggin", postcodes: ["NE64"] },
+        { name: "Seaton Delaval", postcodes: ["NE25"] },
+      ],
+      // postcodes: [
+      //   "NE20",
+      //   "NE22",
+      //   "NE23",
+      //   "NE24",
+      //   "NE61",
+      //   "NE62",
+      //   "NE63",
+      //   "NE64",
+      // ],
+    },
+    {
+      region: "North and west Northumberland",
+      tier: "extended" as Tier,
+      towns: [
+        { name: "Hexham", postcodes: ["NE46"] },
+        { name: "Amble", postcodes: ["NE65"] },
+        { name: "Rothbury", postcodes: ["NE65"] },
+        { name: "Alnwick", postcodes: ["NE66"] },
+        { name: "Seahouses", postcodes: ["NE68"] },
+        { name: "Bamburgh", postcodes: ["NE69"] },
+        { name: "Wooler", postcodes: ["NE71"] },
+        { name: "Berwick", postcodes: ["TD15"] },
+      ],
+      // postcodes: ["NE46", "NE65", "NE66", "NE68", "NE69", "NE71", "TD15"],
+    },
+  ],
+
   reviews: [
     {
       name: "Sarah M.",
@@ -128,7 +216,7 @@ export const site = {
     },
     {
       name: "Brian O.",
-      area: "Monk Seaton",
+      area: "Monkseaton",
       service: "Blocked drains",
       rating: 5,
       quote:
