@@ -2,16 +2,21 @@
 import { useState } from "react";
 import { site } from "@/lib/site";
 type Result =
-  | { status: "covered" | "extended"; district: string; region: string }
+  | {
+      status: "covered" | "extended";
+      district: string;
+      regions: string[];
+      towns: string[];
+    }
   | { status: "outside"; district: string }
   | { status: "invalid" };
 export default function AreaFinder() {
   const [postcode, setPostcode] = useState("");
   const [result, setResult] = useState<Result | null>(null);
 
-  const matchedRegion =
+  const matched =
     result && (result.status === "covered" || result.status === "extended")
-      ? result.region
+      ? result
       : null;
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -29,14 +34,30 @@ export default function AreaFinder() {
     // 3. The district is everything except the last 3 characters
     const district = clean.slice(0, -3);
 
-    // 4. Find the region that lists this district
-    const area = site.areas.find((a) => a.postcodes.includes(district));
+    // 4. Find every town, in any region, that uses this district
+    const matches = site.areas.flatMap((area) =>
+      area.towns
+        .filter((town) => town.postcodes.includes(district))
+        .map((town) => ({
+          region: area.region,
+          tier: area.tier,
+          town: town.name,
+        })),
+    );
 
-    if (!area) {
+    if (matches.length === 0) {
       setResult({ status: "outside", district });
-    } else {
-      setResult({ status: area.tier, district, region: area.region });
+      return;
     }
+
+    // Covered beats extended if a district appears in both
+    const status = matches.some((m) => m.tier === "covered")
+      ? "covered"
+      : "extended";
+    const regions = [...new Set(matches.map((m) => m.region))];
+    const towns = matches.map((m) => m.town);
+
+    setResult({ status, district, regions, towns });
   }
   return (
     <div>
@@ -73,14 +94,14 @@ export default function AreaFinder() {
         {result?.status === "covered" && (
           <p className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-green-800">
             <strong>Great news, we cover {result.district}</strong> (
-            {result.region}). Call us or request a free quote.
+            {result.towns.join(", ")}). Call us or request a free quote.
           </p>
         )}
         {result?.status === "extended" && (
           <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900">
             <strong>We may be able to help in {result.district}</strong> (
-            {result.region}). Call us to check availability; a small travel
-            charge may apply.
+            {result.towns.join(", ")}). Call us to check availability; a small
+            travel charge may apply.
           </p>
         )}
         {result?.status === "outside" && (
@@ -97,7 +118,7 @@ export default function AreaFinder() {
       </div>
       <ul className="mt-10 grid gap-8 md:grid-cols-2">
         {site.areas.map((area) => {
-          const isMatch = area.region === matchedRegion;
+          const isMatch = matched?.regions.includes(area.region) ?? false;
           return (
             <li
               key={area.region}
@@ -119,14 +140,21 @@ export default function AreaFinder() {
                 </p>
               )}
               <ul className="mt-3 flex flex-wrap gap-2">
-                {area.towns.map((town) => (
-                  <li
-                    key={town}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-700"
-                  >
-                    {town}
-                  </li>
-                ))}
+                {area.towns.map((town) => {
+                  const isTown = matched?.towns.includes(town.name) ?? false;
+                  return (
+                    <li
+                      key={town.name}
+                      className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                        isTown
+                          ? "border-water bg-water font-semibold text-white"
+                          : "border-slate-200 bg-white text-slate-700"
+                      }`}
+                    >
+                      {town.name}
+                    </li>
+                  );
+                })}
               </ul>
             </li>
           );
