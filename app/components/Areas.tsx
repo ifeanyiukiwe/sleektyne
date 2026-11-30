@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import PostcodeChecker from "./AreaFinder";
 export default function Areas() {
   return (
     <section
@@ -22,28 +23,7 @@ export default function Areas() {
             standard, and travel further north and west for the right job.
           </p>
         </div>
-        <ul className="mt-10 grid gap-8 md:grid-cols-2">
-          {site.areas.map((area) => (
-            <li key={area.region}>
-              <h3 className="text-xl font-bold text-navy">{area.region}</h3>
-              {area.tier === "extended" && (
-                <p className="mt-1 text-sm text-slate-500">
-                  Call us to check availability
-                </p>
-              )}
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {area.towns.map((town) => (
-                  <li
-                    key={town}
-                    className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-700"
-                  >
-                    {town}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+        <PostcodeChecker />
       </div>
     </section>
   );
