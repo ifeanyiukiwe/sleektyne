@@ -127,7 +127,6 @@ export const site = {
         { name: "Lemington", postcodes: ["NE15"] },
         { name: "Throckley", postcodes: ["NE15"] },
       ],
-      // postcodes: ["NE1", "NE2", "NE3", "NE4", "NE5", "NE6", "NE7", "NE15"],
     },
     {
       region: "North Tyneside",
@@ -143,16 +142,6 @@ export const site = {
         { name: "Longbenton", postcodes: ["NE12"] },
         { name: "Wideopen", postcodes: ["NE13"] },
       ],
-      // postcodes: [
-      //   "NE25",
-      //   "NE26",
-      //   "NE27",
-      //   "NE28",
-      //   "NE29",
-      //   "NE30",
-      //   "NE12",
-      //   "NE13",
-      // ],
     },
     {
       region: "South-east Northumberland",
@@ -169,16 +158,6 @@ export const site = {
         { name: "Newbiggin", postcodes: ["NE64"] },
         { name: "Seaton Delaval", postcodes: ["NE25"] },
       ],
-      // postcodes: [
-      //   "NE20",
-      //   "NE22",
-      //   "NE23",
-      //   "NE24",
-      //   "NE61",
-      //   "NE62",
-      //   "NE63",
-      //   "NE64",
-      // ],
     },
     {
       region: "North and west Northumberland",
@@ -193,7 +172,6 @@ export const site = {
         { name: "Wooler", postcodes: ["NE71"] },
         { name: "Berwick", postcodes: ["TD15"] },
       ],
-      // postcodes: ["NE46", "NE65", "NE66", "NE68", "NE69", "NE71", "TD15"],
     },
   ],
 

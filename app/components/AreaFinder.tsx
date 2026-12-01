@@ -25,8 +25,9 @@ export default function AreaFinder() {
     // 1. Clean up: remove all spaces, make it upper case
     const clean = postcode.replace(/\s+/g, "").toUpperCase();
 
-    // 2. Too short to be a full UK postcode?
-    if (clean.length < 5) {
+    // 2. Is it shaped like a real UK postcode?
+    const valid = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(clean);
+    if (!valid) {
       setResult({ status: "invalid" });
       return;
     }
@@ -112,7 +113,7 @@ export default function AreaFinder() {
         )}
         {result?.status === "invalid" && (
           <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-red-800">
-            Please enter a full postcode, for example NE61 2AB.
+            Please enter a valid UK postcode, for example NE61 2AB.
           </p>
         )}
       </div>
