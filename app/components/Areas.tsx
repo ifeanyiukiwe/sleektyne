@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
-import PostcodeChecker from "./AreaFinder";
+import AreaFinder from "./AreaFinder";
+import { Suspense } from "react";
 export default function Areas() {
   return (
     <section
@@ -23,7 +24,10 @@ export default function Areas() {
             standard, and travel further north and west for the right job.
           </p>
         </div>
-        <PostcodeChecker />
+
+        <Suspense fallback={null}>
+          <AreaFinder />
+        </Suspense>
       </div>
     </section>
   );
