@@ -19,7 +19,7 @@ export default function Hero() {
               by local engineers. Fixed prices and no call-out fee.
             </p>
             <form
-              action="/#quote"
+              action="/#areas"
               className="mt-6 flex flex-col sm:flex-row gap-3"
             >
               <label htmlFor="service" className="sr-only">
@@ -46,7 +46,7 @@ export default function Hero() {
                 </label>
                 <input
                   type="text"
-                  id="postcode"
+                  id="hero-postcode"
                   name="postcode"
                   autoComplete="postal-code"
                   placeholder="Enter your postcode"

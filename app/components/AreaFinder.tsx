@@ -1,18 +1,29 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
-type Result =
-  | {
-      status: "covered" | "extended";
-      district: string;
-      regions: string[];
-      towns: string[];
-    }
-  | { status: "outside"; district: string }
-  | { status: "invalid" };
+import { checkPostcode, type Result } from "@/lib/coverage";
+import { useSearchParams } from "next/navigation";
+
+const listFormat = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
 export default function AreaFinder() {
-  const [postcode, setPostcode] = useState("");
-  const [result, setResult] = useState<Result | null>(null);
+  const searchParams = useSearchParams();
+  const fromUrl = searchParams.get("postcode") ?? "";
+
+  const [postcode, setPostcode] = useState(fromUrl);
+  const [result, setResult] = useState<Result | null>(
+    fromUrl ? checkPostcode(fromUrl) : null,
+  );
+
+  useEffect(() => {
+    if (fromUrl) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + "#areas",
+      );
+    }
+  }, [fromUrl]);
 
   const matched =
     result && (result.status === "covered" || result.status === "extended")
@@ -21,44 +32,7 @@ export default function AreaFinder() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
-    // 1. Clean up: remove all spaces, make it upper case
-    const clean = postcode.replace(/\s+/g, "").toUpperCase();
-
-    // 2. Is it shaped like a real UK postcode?
-    const valid = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(clean);
-    if (!valid) {
-      setResult({ status: "invalid" });
-      return;
-    }
-
-    // 3. The district is everything except the last 3 characters
-    const district = clean.slice(0, -3);
-
-    // 4. Find every town, in any region, that uses this district
-    const matches = site.areas.flatMap((area) =>
-      area.towns
-        .filter((town) => town.postcodes.includes(district))
-        .map((town) => ({
-          region: area.region,
-          tier: area.tier,
-          town: town.name,
-        })),
-    );
-
-    if (matches.length === 0) {
-      setResult({ status: "outside", district });
-      return;
-    }
-
-    // Covered beats extended if a district appears in both
-    const status = matches.some((m) => m.tier === "covered")
-      ? "covered"
-      : "extended";
-    const regions = [...new Set(matches.map((m) => m.region))];
-    const towns = matches.map((m) => m.town);
-
-    setResult({ status, district, regions, towns });
+    setResult(checkPostcode(postcode));
   }
   return (
     <div>
@@ -94,15 +68,15 @@ export default function AreaFinder() {
       <div role="status" aria-live="polite" className="mt-4 max-w-xl">
         {result?.status === "covered" && (
           <p className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-green-800">
-            <strong>Great news, we cover {result.district}</strong> (
-            {result.towns.join(", ")}). Call us or request a free quote.
+            <strong>Great news, we cover {result.district}</strong>, including{" "}
+            {listFormat.format(result.towns)}. Call us or request a free quote.
           </p>
         )}
         {result?.status === "extended" && (
           <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900">
-            <strong>We may be able to help in {result.district}</strong> (
-            {result.towns.join(", ")}). Call us to check availability; a small
-            travel charge may apply.
+            <strong>We may be able to help in {result.district}</strong>,
+            including {listFormat.format(result.towns)}. Call us to check
+            availability; a small travel charge may apply.
           </p>
         )}
         {result?.status === "outside" && (
