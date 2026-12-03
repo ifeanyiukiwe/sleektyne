@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { PhoneIcon } from "@heroicons/react/24/outline";
+import FooterMapLoader from "./FooterMapLoader";
 
 async function getYear() {
   "use cache";
@@ -11,8 +12,12 @@ export default async function Footer() {
 
   return (
     <footer className="mt-16 bg-navy text-white/80">
+      <div className="container-page pt-14">
+        <FooterMapLoader />
+      </div>
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {/* Column 1: brand */}
+
         <div>
           <Link
             href="/"
