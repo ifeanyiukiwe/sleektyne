@@ -5,6 +5,7 @@ import Emergency from "./components/Emergency";
 import Reviews from "./components/Reviews";
 import WhyChooseUs from "./components/WhyChooseUs";
 import Areas from "./components/Areas";
+import Footer from "./components/Footer";
 export default function Home() {
   return (
     <>
@@ -15,6 +16,7 @@ export default function Home() {
       <Reviews />
       <WhyChooseUs />
       <Areas />
+      <Footer />
     </>
   );
 }
