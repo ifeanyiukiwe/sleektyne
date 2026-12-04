@@ -20,22 +20,10 @@ export const site = {
   email: "sleektyne@example.com",
 
   nav: [
-    {
-      label: "Services",
-      href: "/#services",
-    },
-    {
-      label: "Areas covered",
-      href: "/#areas",
-    },
-    {
-      label: "About",
-      href: "/#about",
-    },
-    {
-      label: "Contact",
-      href: "/#contact",
-    },
+    { label: "Services", href: "/#services" },
+    { label: "Areas covered", href: "/#areas" },
+    { label: "Reviews", href: "/#reviews" },
+    { label: "Contact", href: "/#quote" },
   ],
 
   services: [
