@@ -6,6 +6,7 @@ import Reviews from "./components/Reviews";
 import WhyChooseUs from "./components/WhyChooseUs";
 import Areas from "./components/Areas";
 import Footer from "./components/Footer";
+import QuoteForm from "./components/QuoteForm";
 export default function Home() {
   return (
     <>
@@ -16,6 +17,7 @@ export default function Home() {
       <Reviews />
       <WhyChooseUs />
       <Areas />
+      <QuoteForm />
       <Footer />
     </>
   );

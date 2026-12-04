@@ -11,7 +11,7 @@ export default async function Footer() {
   const year = await getYear();
 
   return (
-    <footer className="mt-16 bg-navy text-white/80">
+    <footer className="bg-navy text-white/80">
       <div className="container-page pt-14">
         <FooterMapLoader />
       </div>
