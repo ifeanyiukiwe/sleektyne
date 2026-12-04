@@ -175,6 +175,17 @@ export const site = {
     },
   ],
 
+  brands: [
+    "Worcester Bosch",
+    "Vaillant",
+    "Baxi",
+    "Ideal",
+    "Viessmann",
+    "Glow-worm",
+    "Potterton",
+    "Grant",
+  ],
+
   reviews: [
     {
       name: "Sarah M.",
