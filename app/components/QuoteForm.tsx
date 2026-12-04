@@ -1,0 +1,226 @@
+"use client";
+import { useState } from "react";
+import { site } from "@/lib/site";
+
+// One style for every field: change it here, it changes everywhere
+const fieldClass =
+  "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-water focus:outline-none focus:ring-2 focus:ring-water/30";
+const labelClass = "block text-sm font-semibold text-navy";
+
+export default function QuoteForm() {
+  const [values, setValues] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    postcode: "",
+    service: "",
+    message: "",
+  });
+
+  function handleChange(
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) {
+    setValues({ ...values, [e.target.name]: e.target.value });
+  }
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+  }
+
+  return (
+    <section
+      id="quote"
+      aria-labelledby="quote-heading"
+      className="scroll-mt-28 bg-water/5 py-16"
+    >
+      <div className="container-page grid gap-10 lg:grid-cols-5 lg:items-start">
+        <div className="lg:col-span-2">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-wide text-water">
+              Free quote
+            </p>
+            <h2
+              id="quote-heading"
+              className="mt-3 text-3xl font-extrabold text-balance text-navy md:text-4xl"
+            >
+              Get your free, fixed&#8209;price quote
+            </h2>
+            <p className="mt-4 text-lg text-slate-600">
+              Tell us what's wrong and we'll get back to you with a clear price,
+              usually the same day.
+            </p>
+          </div>
+          <h3 className="mt-8 text-lg font-bold text-navy">
+            What happens next
+          </h3>
+          <ol className="mt-4 grid gap-4">
+            <li className="flex gap-3">
+              <span
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-white"
+                aria-hidden="true"
+              >
+                1
+              </span>
+              <p>
+                <strong className="text-navy">We call you back</strong>, usually
+                within a few hours, to understand the job.
+              </p>
+            </li>
+            <li className="flex gap-3">
+              <span
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-white"
+                aria-hidden="true"
+              >
+                2
+              </span>
+              <p>
+                <strong className="text-navy">You get a fixed price</strong>,
+                agreed before any work starts.
+              </p>
+            </li>
+            <li className="flex gap-3">
+              <span
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-white"
+                aria-hidden="true"
+              >
+                3
+              </span>
+              <p>
+                <strong className="text-navy">We book a time</strong> that suits
+                you.
+              </p>
+            </li>
+            {/* 2: You get a fixed price, agreed before any work starts. */}
+            {/* 3: We book a time that suits you. */}
+          </ol>
+
+          <p className="mt-8 rounded-xl border border-sun bg-sun/15 px-4 py-3 text-navy">
+            <strong>Emergency?</strong> Don't wait for a quote. Call{" "}
+            <a
+              href={site.phoneHref}
+              className="font-bold underline underline-offset-4"
+            >
+              {site.phone}
+            </a>
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8 lg:col-span-3">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="grid gap-5 sm:grid-cols-2"
+          >
+            <div>
+              <label htmlFor="quote-name" className={labelClass}>
+                Full name
+              </label>
+              <input
+                id="quote-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                value={values.name}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="quote-phone" className={labelClass}>
+                Phone
+              </label>
+              <input
+                id="quote-phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                value={values.phone}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="quote-email" className={labelClass}>
+                Email{" "}
+                <span className="font-normal text-slate-500">(optional)</span>
+              </label>
+              <input
+                id="quote-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={values.email}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="quote-postcode" className={labelClass}>
+                Postcode
+              </label>
+              <input
+                id="quote-postcode"
+                name="postcode"
+                type="text"
+                autoComplete="postal-code"
+                value={values.postcode}
+                onChange={handleChange}
+                className={`${fieldClass} uppercase`}
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="quote-service" className={labelClass}>
+                Service
+              </label>
+              <select
+                id="quote-service"
+                name="service"
+                value={values.service}
+                onChange={handleChange}
+                className={fieldClass}
+              >
+                <option value="" disabled>
+                  Choose a service
+                </option>
+                {site.services.map((service) => (
+                  <option key={service.name} value={service.name}>
+                    {service.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="quote-message" className={labelClass}>
+                What's the problem?
+              </label>
+              <textarea
+                id="quote-message"
+                name="message"
+                rows={4}
+                value={values.message}
+                onChange={handleChange}
+                className={fieldClass}
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <button
+                type="submit"
+                className="rounded-xl bg-navy px-6 py-3 font-bold text-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              >
+                Request my free quote
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
