@@ -20,7 +20,7 @@ export default function AreaFinder() {
       window.history.replaceState(
         null,
         "",
-        window.location.pathname + "#areas",
+        window.location.pathname + window.location.hash,
       );
     }
   }, [fromUrl]);

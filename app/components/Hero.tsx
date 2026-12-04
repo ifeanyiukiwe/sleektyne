@@ -19,7 +19,7 @@ export default function Hero() {
               by local engineers. Fixed prices and no call-out fee.
             </p>
             <form
-              action="/#areas"
+              action="/#quote"
               className="mt-6 flex flex-col sm:flex-row gap-3"
             >
               <label htmlFor="service" className="sr-only">

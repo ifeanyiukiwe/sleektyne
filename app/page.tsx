@@ -8,6 +8,7 @@ import Areas from "./components/Areas";
 import Footer from "./components/Footer";
 import QuoteForm from "./components/QuoteForm";
 import Brands from "./components/Brands";
+import { Suspense } from "react";
 export default function Home() {
   return (
     <>
@@ -19,7 +20,10 @@ export default function Home() {
       <Reviews />
       <WhyChooseUs />
       <Areas />
-      <QuoteForm />
+      <Suspense fallback={null}>
+        <QuoteForm />
+      </Suspense>
+
       <Footer />
     </>
   );

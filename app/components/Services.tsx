@@ -41,14 +41,14 @@ export default function Services() {
                   {service.name}
                 </h3>
                 <p className="mt-2 text-slate-600">{service.description}</p>
-                <Link
-                  href="/#quote"
+                <a
+                  href={`/?service=${encodeURIComponent(service.name)}#quote`}
                   className="mt-auto pt-4 inline-flex items-center gap-1 font-semibold text-water hover:underline"
                 >
                   Get a quote
                   <span className="sr-only"> for {service.name}</span>
                   <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                </a>
               </li>
             );
           })}

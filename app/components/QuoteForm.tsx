@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
 import { site } from "@/lib/site";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   validateQuote,
   type QuoteValues,
@@ -19,16 +20,37 @@ function fieldClass(hasError: boolean) {
 const labelClass = "block text-sm font-semibold text-navy";
 
 export default function QuoteForm() {
+  const searchParams = useSearchParams();
+  const urlService = searchParams.get("service") ?? "";
+  const urlPostcode = searchParams.get("postcode") ?? "";
+
+  // Never trust the URL: only accept a service that's really on our list
+  const startService = site.services.some((s) => s.name === urlService)
+    ? urlService
+    : "";
+
   const [values, setValues] = useState<QuoteValues>({
     name: "",
     phone: "",
     email: "",
-    postcode: "",
-    service: "",
+    postcode: urlPostcode,
+    service: startService,
     message: "",
   });
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [sent, setSent] = useState(false);
+
+  // Tidy the address bar: keep #quote, drop ?service=...&postcode=...
+  useEffect(() => {
+    if (urlService || urlPostcode) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.hash,
+      );
+      document.getElementById("quote")?.scrollIntoView();
+    }
+  }, [urlService, urlPostcode]);
 
   function handleChange(
     e: React.ChangeEvent<
