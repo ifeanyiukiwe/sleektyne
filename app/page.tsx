@@ -7,12 +7,14 @@ import WhyChooseUs from "./components/WhyChooseUs";
 import Areas from "./components/Areas";
 import Footer from "./components/Footer";
 import QuoteForm from "./components/QuoteForm";
+import Brands from "./components/Brands";
 export default function Home() {
   return (
     <>
       <Hero />
       <Accreditations />
       <Services />
+      <Brands />
       <Emergency />
       <Reviews />
       <WhyChooseUs />

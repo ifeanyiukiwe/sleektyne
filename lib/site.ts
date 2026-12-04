@@ -20,22 +20,10 @@ export const site = {
   email: "sleektyne@example.com",
 
   nav: [
-    {
-      label: "Services",
-      href: "/#services",
-    },
-    {
-      label: "Areas covered",
-      href: "/#areas",
-    },
-    {
-      label: "About",
-      href: "/#about",
-    },
-    {
-      label: "Contact",
-      href: "/#contact",
-    },
+    { label: "Services", href: "/#services" },
+    { label: "Areas covered", href: "/#areas" },
+    { label: "Reviews", href: "/#reviews" },
+    { label: "Contact", href: "/#quote" },
   ],
 
   services: [
@@ -173,6 +161,17 @@ export const site = {
         { name: "Berwick", postcodes: ["TD15"] },
       ],
     },
+  ],
+
+  brands: [
+    "Worcester Bosch",
+    "Vaillant",
+    "Baxi",
+    "Ideal",
+    "Viessmann",
+    "Glow-worm",
+    "Potterton",
+    "Grant",
   ],
 
   reviews: [
