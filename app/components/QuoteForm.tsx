@@ -1,14 +1,25 @@
 "use client";
 import { useState } from "react";
 import { site } from "@/lib/site";
+import {
+  validateQuote,
+  type QuoteValues,
+  type QuoteErrors,
+} from "@/lib/validateQuote";
 
 // One style for every field: change it here, it changes everywhere
-const fieldClass =
-  "mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base focus:border-water focus:outline-none focus:ring-2 focus:ring-water/30";
+function fieldClass(hasError: boolean) {
+  return `mt-1 w-full rounded-xl border bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 ${
+    hasError
+      ? "border-red-600 focus:border-red-600 focus:ring-red-600/30"
+      : "border-slate-300 focus:border-water focus:ring-water/30"
+  }`;
+}
+
 const labelClass = "block text-sm font-semibold text-navy";
 
 export default function QuoteForm() {
-  const [values, setValues] = useState({
+  const [values, setValues] = useState<QuoteValues>({
     name: "",
     phone: "",
     email: "",
@@ -16,6 +27,8 @@ export default function QuoteForm() {
     service: "",
     message: "",
   });
+  const [errors, setErrors] = useState<QuoteErrors>({});
+  const [sent, setSent] = useState(false);
 
   function handleChange(
     e: React.ChangeEvent<
@@ -23,10 +36,23 @@ export default function QuoteForm() {
     >,
   ) {
     setValues({ ...values, [e.target.name]: e.target.value });
+    if (errors[e.target.name as keyof QuoteValues]) {
+      setErrors({ ...errors, [e.target.name]: undefined });
+    }
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const found = validateQuote(values);
+    setErrors(found);
+
+    const firstProblem = Object.keys(found)[0];
+    if (firstProblem) {
+      document.getElementById(`quote-${firstProblem}`)?.focus();
+      return;
+    }
+
+    setSent(true);
   }
 
   return (
@@ -92,8 +118,6 @@ export default function QuoteForm() {
                 you.
               </p>
             </li>
-            {/* 2: You get a fixed price, agreed before any work starts. */}
-            {/* 3: We book a time that suits you. */}
           </ol>
 
           <p className="mt-8 rounded-xl border border-sun bg-sun/15 px-4 py-3 text-navy">
@@ -108,117 +132,210 @@ export default function QuoteForm() {
         </div>
 
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8 lg:col-span-3">
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="grid gap-5 sm:grid-cols-2"
-          >
-            <div>
-              <label htmlFor="quote-name" className={labelClass}>
-                Full name
-              </label>
-              <input
-                id="quote-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                value={values.name}
-                onChange={handleChange}
-                className={fieldClass}
-              />
+          {sent ? (
+            <div role="status" className="grid gap-3 text-center">
+              <p className="text-2xl font-extrabold text-navy">
+                Thanks, {values.name.split(" ")[0]}!
+              </p>
+              <p className="text-slate-700">
+                We'll call you on <strong>{values.phone}</strong> to talk about
+                your {values.service.toLowerCase()}.
+              </p>
+              <p className="text-sm text-slate-500">
+                This is a demo site, so no message was actually sent.
+              </p>
             </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="grid gap-5 sm:grid-cols-2"
+            >
+              <div>
+                <label htmlFor="quote-name" className={labelClass}>
+                  Full name
+                </label>
+                <input
+                  id="quote-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  value={values.name}
+                  onChange={handleChange}
+                  aria-invalid={errors.name ? true : undefined}
+                  aria-describedby={
+                    errors.name ? "quote-name-error" : undefined
+                  }
+                  className={fieldClass(!!errors.name)}
+                />
+                {errors.name && (
+                  <p
+                    id="quote-name-error"
+                    className="mt-1 text-sm font-medium text-red-700"
+                  >
+                    <span className="sr-only">Error: </span>
+                    {errors.name}
+                  </p>
+                )}
+              </div>
 
-            <div>
-              <label htmlFor="quote-phone" className={labelClass}>
-                Phone
-              </label>
-              <input
-                id="quote-phone"
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                value={values.phone}
-                onChange={handleChange}
-                className={fieldClass}
-              />
-            </div>
+              <div>
+                <label htmlFor="quote-phone" className={labelClass}>
+                  Phone
+                </label>
+                <input
+                  id="quote-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  value={values.phone}
+                  onChange={handleChange}
+                  aria-invalid={errors.phone ? true : undefined}
+                  aria-describedby={
+                    errors.phone ? "quote-phone-error" : undefined
+                  }
+                  className={fieldClass(!!errors.phone)}
+                />
+                {errors.phone && (
+                  <p
+                    id="quote-phone-error"
+                    className="mt-1 text-sm font-medium text-red-700"
+                  >
+                    <span className="sr-only">Error: </span>
+                    {errors.phone}
+                  </p>
+                )}
+              </div>
 
-            <div>
-              <label htmlFor="quote-email" className={labelClass}>
-                Email{" "}
-                <span className="font-normal text-slate-500">(optional)</span>
-              </label>
-              <input
-                id="quote-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                value={values.email}
-                onChange={handleChange}
-                className={fieldClass}
-              />
-            </div>
+              <div>
+                <label htmlFor="quote-email" className={labelClass}>
+                  Email{" "}
+                  <span className="font-normal text-slate-500">(optional)</span>
+                </label>
+                <input
+                  id="quote-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={values.email}
+                  onChange={handleChange}
+                  aria-invalid={errors.email ? true : undefined}
+                  aria-describedby={
+                    errors.email ? "quote-email-error" : undefined
+                  }
+                  className={fieldClass(!!errors.email)}
+                />
+                {errors.email && (
+                  <p
+                    id="quote-email-error"
+                    className="mt-1 text-sm font-medium text-red-700"
+                  >
+                    <span className="sr-only">Error: </span>
+                    {errors.email}
+                  </p>
+                )}
+              </div>
 
-            <div>
-              <label htmlFor="quote-postcode" className={labelClass}>
-                Postcode
-              </label>
-              <input
-                id="quote-postcode"
-                name="postcode"
-                type="text"
-                autoComplete="postal-code"
-                value={values.postcode}
-                onChange={handleChange}
-                className={`${fieldClass} uppercase`}
-              />
-            </div>
+              <div>
+                <label htmlFor="quote-postcode" className={labelClass}>
+                  Postcode
+                </label>
+                <input
+                  id="quote-postcode"
+                  name="postcode"
+                  type="text"
+                  autoComplete="postal-code"
+                  value={values.postcode}
+                  onChange={handleChange}
+                  aria-invalid={errors.postcode ? true : undefined}
+                  aria-describedby={
+                    errors.postcode ? "quote-postcode-error" : undefined
+                  }
+                  className={`${fieldClass(!!errors.postcode)} uppercase`}
+                />
+                {errors.postcode && (
+                  <p
+                    id="quote-postcode-error"
+                    className="mt-1 text-sm font-medium text-red-700"
+                  >
+                    <span className="sr-only">Error: </span>
+                    {errors.postcode}
+                  </p>
+                )}
+              </div>
 
-            <div className="sm:col-span-2">
-              <label htmlFor="quote-service" className={labelClass}>
-                Service
-              </label>
-              <select
-                id="quote-service"
-                name="service"
-                value={values.service}
-                onChange={handleChange}
-                className={fieldClass}
-              >
-                <option value="" disabled>
-                  Choose a service
-                </option>
-                {site.services.map((service) => (
-                  <option key={service.name} value={service.name}>
-                    {service.name}
+              <div className="sm:col-span-2">
+                <label htmlFor="quote-service" className={labelClass}>
+                  Service
+                </label>
+                <select
+                  id="quote-service"
+                  name="service"
+                  value={values.service}
+                  aria-invalid={errors.service ? true : undefined}
+                  aria-describedby={
+                    errors.service ? "quote-service-error" : undefined
+                  }
+                  onChange={handleChange}
+                  className={fieldClass(!!errors.service)}
+                >
+                  <option value="" disabled>
+                    Choose a service
                   </option>
-                ))}
-              </select>
-            </div>
+                  {site.services.map((service) => (
+                    <option key={service.name} value={service.name}>
+                      {service.name}
+                    </option>
+                  ))}
+                </select>
+                {errors.service && (
+                  <p
+                    id="quote-service-error"
+                    className="mt-1 text-sm font-medium text-red-700"
+                  >
+                    <span className="sr-only">Error: </span>
+                    {errors.service}
+                  </p>
+                )}
+              </div>
 
-            <div className="sm:col-span-2">
-              <label htmlFor="quote-message" className={labelClass}>
-                What's the problem?
-              </label>
-              <textarea
-                id="quote-message"
-                name="message"
-                rows={4}
-                value={values.message}
-                onChange={handleChange}
-                className={fieldClass}
-              />
-            </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="quote-message" className={labelClass}>
+                  What's the problem?
+                </label>
+                <textarea
+                  id="quote-message"
+                  name="message"
+                  rows={4}
+                  value={values.message}
+                  aria-invalid={errors.message ? true : undefined}
+                  aria-describedby={
+                    errors.message ? "quote-message-error" : undefined
+                  }
+                  onChange={handleChange}
+                  className={fieldClass(!!errors.message)}
+                />
+                {errors.message && (
+                  <p
+                    id="quote-message-error"
+                    className="mt-1 text-sm font-medium text-red-700"
+                  >
+                    <span className="sr-only">Error: </span>
+                    {errors.message}
+                  </p>
+                )}
+              </div>
 
-            <div className="sm:col-span-2">
-              <button
-                type="submit"
-                className="rounded-xl bg-navy px-6 py-3 font-bold text-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-              >
-                Request my free quote
-              </button>
-            </div>
-          </form>
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  className="rounded-xl bg-navy px-6 py-3 font-bold text-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                >
+                  Request my free quote
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>
