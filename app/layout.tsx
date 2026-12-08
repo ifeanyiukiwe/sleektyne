@@ -15,10 +15,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Local plumbing and heating engineers across Northumberland and Tyneside. Boiler repairs, leaks, bathrooms, central heating and 24/7 emergency call-outs.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sleektyne.vercel.app"),
   title: site.name,
-  description:
-    "Local plumbing and heating engineers across Northumberland and Tyneside. Boiler repairs, leaks, bathrooms, central heating and 24/7 emergency call-outs.",
+  description,
+  openGraph: {
+    title: site.name,
+    description:
+      "Boiler repairs, leaks and central heating across Northumberland and Tyneside. Fixed prices, no call-out fee. A portfolio demo site.",
+    url: "/",
+    siteName: site.name,
+    locale: "en_GB",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
