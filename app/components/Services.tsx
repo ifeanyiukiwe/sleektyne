@@ -9,7 +9,7 @@ export default function Services() {
       className="scroll-mt-28"
     >
       <div className="container-page py-16">
-        <p className="text-sm font-semibold tracking-wide text-water">
+        <p className="text-sm font-semibold tracking-wide text-water-dark">
           OUR SERVICES
         </p>
         <h2

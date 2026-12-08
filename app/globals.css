@@ -11,7 +11,7 @@
   --color-navy: #0b2545;
   --color-water: #1e6fd9;
   --color-sun: #fbbf24;
-  --font-sans: var(--font-geist-sans);
+  --color-water-dark: #1d4ed8 --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --animate-marquee: marquee 35s linear infinite;
 

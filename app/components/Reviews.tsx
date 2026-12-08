@@ -18,7 +18,7 @@ export default function Reviews() {
     >
       <div className="container-page">
         <div className="max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-wide text-water">
+          <p className="text-sm font-bold uppercase tracking-wide text-water-dark">
             Reviews
           </p>
           <h2

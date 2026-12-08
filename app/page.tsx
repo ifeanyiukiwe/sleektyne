@@ -12,18 +12,20 @@ import { Suspense } from "react";
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Accreditations />
-      <Services />
-      <Brands />
-      <Emergency />
-      <Reviews />
-      <WhyChooseUs />
-      <Areas />
-      <Suspense fallback={null}>
-        <QuoteForm />
-      </Suspense>
+      <main>
+        <Hero />
 
+        <Accreditations />
+        <Services />
+        <Brands />
+        <Emergency />
+        <Reviews />
+        <WhyChooseUs />
+        <Areas />
+        <Suspense fallback={null}>
+          <QuoteForm />
+        </Suspense>
+      </main>
       <Footer />
     </>
   );

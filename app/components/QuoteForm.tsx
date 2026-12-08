@@ -40,7 +40,6 @@ export default function QuoteForm() {
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [sent, setSent] = useState(false);
 
-  // Tidy the address bar: keep #quote, drop ?service=...&postcode=...
   useEffect(() => {
     if (urlService || urlPostcode) {
       window.history.replaceState(
@@ -86,7 +85,7 @@ export default function QuoteForm() {
       <div className="container-page grid gap-10 lg:grid-cols-5 lg:items-start">
         <div className="lg:col-span-2">
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-wide text-water">
+            <p className="text-sm font-bold uppercase tracking-wide text-water-dark">
               Free quote
             </p>
             <h2
